@@ -3,6 +3,7 @@ import Navbar from "../components/Navbar";
 import FreeGiftHero from "../components/preview/FreeGiftHero";
 import WhoIAm from "../components/preview/WhoIAm";
 import WritingCards from "../components/preview/WritingCards";
+import Coming2027 from "../components/preview/Coming2027";
 import PreviewFooter from "../components/preview/PreviewFooter";
 
 /**
@@ -25,6 +26,8 @@ export default function HomePreview() {
       <WhoIAm />
 
       <WritingCards />
+
+      <Coming2027 />
 
       <PreviewFooter />
     </div>
