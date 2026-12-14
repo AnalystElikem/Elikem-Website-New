@@ -92,7 +92,9 @@ export default function Coming2027() {
             margin: "0 0 20px",
           }}
         >
-          Keep the compass pointing north.
+          keep the compass
+          <br />
+          pointing north
         </h2>
 
         <p
@@ -106,7 +108,7 @@ export default function Coming2027() {
             maxWidth: "54ch",
           }}
         >
-          A monthly letter for your first years of work. Clarity for the journey,
+          A special newsletter for young professionals. Clarity for the journey,
           hope for the difficult days, and direction for what comes next. Be the
           first to get it when it launches.
         </p>
