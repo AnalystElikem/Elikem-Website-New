@@ -98,11 +98,11 @@ function FeedCard({ c, isMobile }: { c: Card; isMobile: boolean }) {
         style={{
           fontFamily: "var(--display-serif)",
           fontWeight: 700,
-          fontSize: isMobile ? "22px" : "25px",
-          lineHeight: 1.18,
+          fontSize: isMobile ? "19px" : "21px",
+          lineHeight: 1.2,
           color: INK,
           margin: "0 0 10px",
-          letterSpacing: "-0.3px",
+          letterSpacing: "-0.2px",
         }}
       >
         {c.title}
@@ -110,7 +110,7 @@ function FeedCard({ c, isMobile }: { c: Card; isMobile: boolean }) {
 
       {c.dek && (
         <p style={{ fontFamily: "Inter, sans-serif", fontWeight: 400, fontSize: "15px", lineHeight: 1.6, color: MUTED, margin: 0 }}>
-          {c.dek.length > 120 ? `${c.dek.slice(0, 117).trim()}…` : c.dek}
+          {c.dek}
         </p>
       )}
     </Link>
