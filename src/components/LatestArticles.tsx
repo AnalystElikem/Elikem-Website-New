@@ -110,7 +110,7 @@ export default function LatestArticles() {
     <div
       className="home-latest-articles"
       style={{
-        padding: isMobile ? "80px 20px" : "100px 40px",
+        padding: isMobile ? "56px 20px" : "72px 40px",
         background: "#f5f2eb",
       }}
     >

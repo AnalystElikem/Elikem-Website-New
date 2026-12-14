@@ -93,6 +93,8 @@ export default function Newsletter() {
   // Spam guards: a hidden field people never see, and how long the form has been on screen.
   const [website, setWebsite] = useState(""); // honeypot — must stay empty
   const [formRenderedAt] = useState(() => Date.now());
+  // Separate, explicit opt-in: unticked by default. The book comes either way.
+  const [subscribeUpdates, setSubscribeUpdates] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -125,7 +127,7 @@ export default function Newsletter() {
       const res = await fetch("/api/books/gift-signup", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, website, formRenderedAt }),
+        body: JSON.stringify({ email, website, formRenderedAt, subscribe: subscribeUpdates }),
       });
 
       if (res.ok) {
@@ -174,7 +176,7 @@ export default function Newsletter() {
     <div
       style={{
         background: "#5a6248",
-        padding: isMobile ? "80px 20px" : "120px 20px",
+        padding: isMobile ? "64px 20px" : "88px 20px",
         color: "white",
       }}
     >
@@ -370,16 +372,36 @@ export default function Newsletter() {
             </button>
           </form>
 
-          <p
+          <label
             style={{
-              fontSize: "12px",
+              display: "flex",
+              alignItems: "flex-start",
+              gap: "10px",
               marginTop: "16px",
-              opacity: 0.6,
+              maxWidth: "420px",
+              fontSize: "13px",
+              lineHeight: 1.5,
+              opacity: 0.9,
+              cursor: "pointer",
             }}
           >
-            You&apos;ll also receive occasional insights and updates — no noise,
-            just value.
-          </p>
+            <input
+              type="checkbox"
+              checked={subscribeUpdates}
+              onChange={(e) => setSubscribeUpdates(e.target.checked)}
+              style={{
+                marginTop: "3px",
+                width: "16px",
+                height: "16px",
+                flexShrink: 0,
+                cursor: "pointer",
+              }}
+            />
+            <span>
+              Also send me occasional insights and updates from Elikem. No noise,
+              just value. You&apos;ll get the book either way.
+            </span>
+          </label>
 
           {message && (
             <p

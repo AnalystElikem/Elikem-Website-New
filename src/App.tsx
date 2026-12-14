@@ -20,6 +20,7 @@ import Books from "./pages/Books";
 import BookRead from "./pages/BookRead";
 import BooksPreorder from "./pages/BooksPreorder";
 import Contact from "./pages/Contact";
+import HomePreview from "./pages/HomePreview";
 import RotatingFavicon from "./components/RotatingFavicon";
 
 /** Reset window scroll on real route changes (SPA default leaves scroll position). */
@@ -97,7 +98,8 @@ export default function App() {
       <ScrollToTop />
       <RotatingFavicon />
       <Routes>
-        <Route path="/" element={<Home />} />
+        <Route path="/" element={<HomePreview />} />
+        <Route path="/preview" element={<Home />} />
         <Route path="/about" element={<About />} />
         <Route path="/pastor" element={<Pastor />} />
         <Route path="/data" element={<Analyst />} />

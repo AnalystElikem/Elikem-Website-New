@@ -80,7 +80,7 @@ export default function AboutTeaser() {
           style={{
             maxWidth: "560px",
             justifySelf: isMobile ? "center" : "start",
-            textAlign: isMobile ? "center" : "left",
+            textAlign: "left",
           }}
         >
           {/* TITLE */}
@@ -108,7 +108,7 @@ export default function AboutTeaser() {
                 fontSize: isMobile ? "15px" : "17px",
                 color: "#5c5c5c",
                 lineHeight: "1.9",
-                textAlign: isMobile ? "center" : "justify",
+                textAlign: isMobile ? "left" : "justify",
                 marginBottom: index === 2 ? "36px" : "20px",
               }}
             >

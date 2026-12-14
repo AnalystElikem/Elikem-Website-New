@@ -49,11 +49,14 @@ function extractCreatedDocName(result: unknown): string {
 }
 
 /**
- * Create a **Book Gift** row (Books Link + PDF URL + email) for the current featured Books doc,
- * then add the address to the newsletter list (best-effort).
+ * Create a **Book Gift** row (Books Link + PDF URL + email) for the current featured Books doc.
+ * Requesting the book does NOT subscribe anyone by itself — the newsletter is a separate,
+ * explicit opt-in. Only when `subscribe` is true do we also add the address to the newsletter
+ * list (best-effort, so a newsletter hiccup never blocks delivering the book).
  */
 export async function submitFreeGiftSignup(
-  email: string
+  email: string,
+  options: { subscribe?: boolean } = {}
 ): Promise<{ giftName: string }> {
   const normalized = normalizeEmail(email);
   if (!normalized) {
@@ -117,10 +120,12 @@ export async function submitFreeGiftSignup(
     throw new Error("erpnext_create_no_name");
   }
 
-  try {
-    await subscribeEmailToNewsletter(normalized);
-  } catch (err) {
-    console.warn("[bookGiftStore] Newsletter subscribe after Book Gift failed:", err);
+  if (options.subscribe) {
+    try {
+      await subscribeEmailToNewsletter(normalized);
+    } catch (err) {
+      console.warn("[bookGiftStore] Newsletter subscribe after Book Gift failed:", err);
+    }
   }
 
   return { giftName };

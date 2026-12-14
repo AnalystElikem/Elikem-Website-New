@@ -331,7 +331,9 @@ export async function registerRoutes(
       }
       const email = check.email;
       try {
-        const { giftName } = await submitFreeGiftSignup(email);
+        const { giftName } = await submitFreeGiftSignup(email, {
+          subscribe: req.body?.subscribe === true,
+        });
         res.json({ ok: true, giftName });
       } catch (err: unknown) {
         const msg = err instanceof Error ? err.message : String(err);

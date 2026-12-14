@@ -32,7 +32,7 @@ export default function Expertise() {
   return (
     <div
       style={{
-        padding: isMobile ? "40px 5px" : "80px 10px",
+        padding: isMobile ? "40px 5px" : "64px 10px",
         textAlign: "center",
         background: "#f5f2eb",
       }}

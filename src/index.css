@@ -1,3 +1,21 @@
+/* Brand typeface: SFT Schrifted Serif (TRIAL — license the full version before production). */
+@font-face { font-family: "Schrifted Serif"; src: url("/fonts/schrifted-display-regular.otf") format("opentype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Schrifted Serif"; src: url("/fonts/schrifted-display-medium.otf") format("opentype"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Schrifted Serif"; src: url("/fonts/schrifted-display-bold.otf") format("opentype"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Schrifted Serif"; src: url("/fonts/schrifted-display-extrabold.otf") format("opentype"); font-weight: 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "Schrifted Serif"; src: url("/fonts/schrifted-display-black.otf") format("opentype"); font-weight: 900; font-style: normal; font-display: swap; }
+
+/*
+ * Brand display serif. Schrifted is the intended brand face but its trial build
+ * is NOT licensed for production, so we're running a production-safe fallback
+ * (DM Serif Display, OFL) until the licence is purchased.
+ * To restore the brand font, set --display-serif to:
+ *   "Schrifted Serif", Georgia, serif
+ */
+:root {
+  --display-serif: "DM Serif Display", "Playfair Display", Georgia, serif;
+}
+
 /* RESET + GLOBAL FIXES */
 * {
   box-sizing: border-box;
