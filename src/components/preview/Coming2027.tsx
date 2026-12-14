@@ -104,13 +104,25 @@ export default function Coming2027() {
             fontSize: isMobile ? "16px" : "18px",
             lineHeight: 1.7,
             color: "rgba(245,244,239,0.85)",
-            margin: "0 auto 36px",
+            margin: "0 auto 16px",
             maxWidth: "54ch",
           }}
         >
           A special newsletter for young professionals. Clarity for the journey,
-          hope for the difficult days, and direction for what comes next. Be the
-          first to get it when it launches.
+          hope for the difficult days, and direction for what comes next.
+        </p>
+
+        <p
+          style={{
+            fontFamily: "Inter, sans-serif",
+            fontWeight: 400,
+            fontSize: isMobile ? "16px" : "18px",
+            lineHeight: 1.7,
+            color: "rgba(245,244,239,0.85)",
+            margin: "0 auto 36px",
+          }}
+        >
+          Be the first to get it when it launches.
         </p>
 
         <form
